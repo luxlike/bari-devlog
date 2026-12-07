@@ -1,6 +1,8 @@
 main:
   - title: "개발일지"
     url: /
+  - title: "인물 명세서"
+    url: /characters/
   - title: "태그"
     url: /tags/
   - title: "소개"

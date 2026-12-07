@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서천 인물 명세서</title>
+<meta name="claude:search" content="한국 무속·바리공주 설화를 바탕으로 한 액션 로그라이트 게임의 인물 명세서. 주인공, 보스, 거점 인물, 일반 적의 컨셉 아트와 기본 정보, 컨셉, 액션·스킬 수치, 신격 축복 목록과 시너지 지도를 담았다. 황혼빛 보라 바탕에 인물 초상화를 나란히 세운 캐릭터 설정집 같은 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday reference for a small team: a game character bible, calm and dense
+   IDEA the cast sheet of a 굿판 (ritual stage): each figure stands in a lantern-lit row, then gets its own page
+   PICTURE the four concept portraits standing side by side as a lineup; later a synergy map wiring blessings together
+   COLOUR dusk violet ground from the game's twilight, 주홍 (vermilion) leads, 비취 (jade) supports, deity colours mark blessings
+   TYPE Song Myung (brush-like Korean display) + Noto Sans KR
+   LAYOUT title strip, full-width lineup of four; sticky section links; each figure = portrait column + facts; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1f8,#1e1a2c);--panel:light-dark(#ffffff,#29233d);--line:light-dark(#ddd6e8,#3d3556);--ink:light-dark(#1c1730,#f0ebf7);--mute:light-dark(#5b5370,#b8afcc);--red:light-dark(#d93a1f,#ff6a4a);--jade:light-dark(#0f9b7c,#3fd6b2);--hae:light-dark(#d9531f,#ff7a45);--saja:light-dark(#7653e0,#ad90ff);--band:light-dark(#2a2340,#141120)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Song Myung","Noto Sans KR",serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:22px;margin:28px 0 10px}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{background:var(--band);color:#f0ebf7}
+.top .lead{color:#c9c0dc;max-width:62ch;margin-top:12px}
+.meta{font-size:14px;color:#a79ec0;margin-top:10px}
+.cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);margin-top:28px}
+.card{position:relative;border-radius:6px;overflow:hidden;background:#000;text-decoration:none;color:#fff;display:block}
+.card img{aspect-ratio:3/4;object-fit:cover;width:100%;transition:transform .5s}
+.card:hover img{transform:scale(1.04)}
+.card .cap{position:absolute;inset:auto 0 0 0;padding:44px 14px 14px;background:linear-gradient(transparent,rgba(10,8,18,.92))}
+.card b{font-family:"Song Myung",serif;font-weight:400;font-size:clamp(20px,2.3vw,30px);display:block;line-height:1.1}
+.card span{font-size:14px;color:#d8d0e8}
+.chips{display:flex;gap:5px;margin-top:8px}
+.chips i{width:22px;height:6px;border-radius:3px}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;font-size:14px;padding:10px 12px;border-radius:6px;color:var(--mute)}
+nav a:hover,nav a:focus-visible{background:var(--panel);color:var(--ink);outline:none}
+.fig2{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start;margin-top:22px}
+.fig2>.pic img{border-radius:6px}
+.pic figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.sub{color:var(--mute);margin-top:8px;max-width:70ch}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:20px;border:1px solid var(--line);color:var(--mute);margin-right:6px;white-space:nowrap}
+.tag.on{border-color:var(--jade);color:var(--jade)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kv td:first-child{color:var(--mute);width:9em;white-space:nowrap}
+.scroll{overflow-x:auto}
+ul.pts{margin:0;padding-left:1.1em}
+ul.pts li{margin-bottom:6px}
+.strip{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;margin-top:14px}
+.strip img{margin:0 auto;max-height:190px;width:auto}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding:4px 0 4px 12px;margin-top:14px}
+hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+.enemies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.foe{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.foe img{height:110px;width:auto;margin:0 auto 12px;object-fit:contain}
+.foe h3{margin:0 0 4px}
+.foe dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:10px 0 0;font-size:14px}
+.foe dt{color:var(--mute)}
+.foe dd{margin:0;font-variant-numeric:tabular-nums}
+.deities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:20px}
+.deity h3{margin-top:0;display:flex;align-items:center;gap:10px}
+.deity h3 i{width:14px;height:14px;border-radius:50%}
+.syn{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(56px,200px) minmax(0,1fr);margin-top:22px}
+.syn svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.col{display:grid;gap:10px;position:relative;z-index:1}
+.col h3{margin:0 0 4px;font-size:20px}
+.bl{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:15px;transition:border-color .2s,box-shadow .2s}
+.bl small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.hae .bl{border-left:4px solid var(--hae)}
+.saja .bl{border-left:4px solid var(--saja)}
+.bl.hot{border-color:var(--red);box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 35%,transparent)}
+.combos{display:grid;gap:8px;margin-top:22px}
+.combo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer;min-height:44px}
+.combo:hover,.combo:focus-visible,.combo.on{border-color:var(--red);outline:none}
+.combo b{font-weight:700}
+.combo span{color:var(--mute);font-size:14px}
+.kind{font-size:13px;white-space:nowrap;padding:2px 9px;border-radius:20px;border:1px solid currentColor}
+.k-x{color:var(--red)}
+.k-h{color:var(--hae)}
+.k-s{color:var(--saja)}
+.gut{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.gut div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--jade);border-radius:6px;padding:16px}
+.gut b{font-family:"Song Myung",serif;font-weight:400;font-size:22px;display:block}
+.gut em{font-style:normal;font-size:13px;color:var(--mute);display:block;margin:4px 0 8px}
+.rules{counter-reset:r;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.rules li{padding-left:36px;position:relative}
+.rules li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--jade);color:var(--bg);font-size:13px;display:grid;place-items:center;font-weight:700}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}.gut{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.fig2{grid-template-columns:minmax(0,1fr)}.fig2>.pic{max-width:300px}.enemies{grid-template-columns:minmax(0,1fr)}.deities{grid-template-columns:minmax(0,1fr)}.combo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.syn{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)}.bl{font-size:13px;padding:8px}.bl small{display:none}}
+@media(prefers-reduced-motion:reduce){.card img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<h1>서천: 영혼의 칼날 인물 명세서</h1>
+<p class="lead">바리공주 설화를 바탕으로 한 쿼터뷰 액션 로그라이트의 등장 인물. 인물마다 기본 정보, 컨셉, 액션과 스킬 구조를 정리하고, 끝에 신격 축복과 시너지를 따로 묶었습니다.</p>
+<p class="meta">1단계 전투 프로토타입 · 수치는 2026-12-07 게임 에셋 기준 · 그림은 AI 컨셉 시안(최종 아님)</p>
+<div class="cast">
+<a class="card" href="#bari"><img src="img/bari.jpg" alt="바리 컨셉 아트"><div class="cap"><b>바리</b><span>주인공 · 서천의 칼날</span><div class="chips"><i style="background:#ff4d2e"></i><i style="background:#33e6b3"></i></div></div></a>
+<a class="card" href="#gangnim"><img src="img/gangnim.jpg" alt="저승사자 강림 컨셉 아트"><div class="cap"><b>저승사자 강림</b><span>1챕터 보스 · 저승사자 신격</span><div class="chips"><i style="background:#99e0ff"></i><i style="background:#cc1a26"></i></div></div></a>
+<a class="card" href="#halmi"><img src="img/halmi.jpg" alt="비리공덕 할미 컨셉 아트"><div class="cap"><b>비리공덕 할미</b><span>서천꽃밭 멘토</span><div class="chips"><i style="background:#4de6e0"></i><i style="background:#f2f2eb"></i></div></div></a>
+<a class="card" href="#mujangseung"><img src="img/mujangseung.jpg" alt="무장승 컨셉 아트"><div class="cap"><b>무장승</b><span>약수터 수호자 · 대장장이</span><div class="chips"><i style="background:#ffad33"></i><i style="background:#59e6a6"></i></div></div></a>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="섹션">
+<a href="#bari">바리</a><a href="#gangnim">강림</a><a href="#halmi">할미</a><a href="#mujangseung">무장승</a><a href="#enemies">일반 적</a><a href="#future">앞으로 나올 인물</a><a href="#blessings">축복</a><a href="#synergy">시너지 지도</a><a href="#neokgut">넋굿 제안</a>
+</nav>
+
+<main>
+<section class="band" id="bari"><div class="wrap">
+<h2>바리 (Bari)</h2>
+<p class="sub">버려진 상처를 칼로 바꾼 전사 무녀이자, 넋을 저승으로 인도하는 무조신. 적을 베기만 하지 않고 넋을 천도해 동료로 삼는 것이 이 게임의 정체성입니다.</p>
+<div class="fig2">
+<figure class="pic" style="margin:0"><img src="img/bari.jpg" alt="바리 컨셉 아트"><figcaption>컨셉 아트. 먹색 도포 위 주홍 리본과 비취 자수만 빛나게 해 어두운 저승에서도 바로 보이게 한다.</figcaption></figure>
+<div>
+<table class="kv"><tbody>
+<tr><td>설화 원전</td><td>오구대왕에게 버려진 일곱째 공주. 저승에서 생명수를 구해 아버지를 살리고 무조신이 된다</td></tr>
+<tr><td>게임 내 역할</td><td>플레이어블 주인공 <span class="tag on">프로토타입</span></td></tr>
+<tr><td>실루엣</td><td>흩날리는 먹색 도포 자락, 붉은 댕기·리본, 오른손 환도</td></tr>
+<tr><td>최대 체력</td><td>100</td></tr>
+<tr><td>이동</td><td>6.5m/초, 공격 중 0.25배</td></tr>
+<tr><td>신기</td><td>환도(근접) 사용 중. 부적선(중거리, EA)·무당 방울(원거리, 1.0)은 허리에 달린 모습으로 미리 디자인</td></tr>
+</tbody></table>
+<h3>액션</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>액션</th><th>동작</th><th>핵심 규칙</th></tr></thead><tbody>
+<tr><td><b>3타 콤보</b></td><td>베기 1 → 베기 2 → 내려베기</td><td>0.35초 안에 다음 입력이 없으면 처음부터. 입력은 0.2초 미리 넣어 둘 수 있다</td></tr>
+<tr><td><b>대시</b></td><td>이동 방향으로 4.5m를 0.16초에</td><td>시작부터 0.2초 무적, 쿨타임 0.4초</td></tr>
+<tr><td><b>저스트 회피</b></td><td>대시 무적 중에 공격이 닿음</td><td>"회피!" 표시. 해태의 비늘 축복이 보호막을 건다</td></tr>
+<tr><td><b>패링</b></td><td>0.15초 판정으로 패링 가능한 공격을 막음</td><td>히트스톱 0.12초, 자동 반격 베기(피해 30, 2.6m, 140°), 적 기절 1.2초, 투사체 반사. 성공 직후 대시로 끊기. 실패 후딜 0.3초</td></tr>
+<tr><td><b>벽꽝</b></td><td>내려베기에 밀린 적이 담장·기둥에 부딪힘</td><td>피해 12, 기절 0.9초</td></tr>
+<tr><td><b>천도</b></td><td>넋이 된 원혼 2.5m 안에서 F</td><td>원혼이 그 판 동안 동료(넋불 피해 7, 1.3초 간격). 동료 최대 3, 넘치면 체력 15 회복</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<h3>신기: 환도 (Hwando) 콤보 프레임</h3>
+<div class="scroll"><table><thead><tr><th>단계</th><th class="n">피해</th><th class="n">사거리</th><th class="n">부채꼴</th><th class="n">준비</th><th class="n">판정</th><th class="n">회수</th><th class="n">돌진</th><th>강공격</th></tr></thead><tbody>
+<tr><td>베기 1</td><td class="n">10</td><td class="n">2.2m</td><td class="n">110°</td><td class="n">0.06초</td><td class="n">0.08초</td><td class="n">0.18초</td><td class="n">0.35m</td><td></td></tr>
+<tr><td>베기 2</td><td class="n">12</td><td class="n">2.3m</td><td class="n">120°</td><td class="n">0.06초</td><td class="n">0.08초</td><td class="n">0.20초</td><td class="n">0.35m</td><td></td></tr>
+<tr><td>내려베기</td><td class="n">22</td><td class="n">2.8m</td><td class="n">160°</td><td class="n">0.14초</td><td class="n">0.10초</td><td class="n">0.35초</td><td class="n">0.8m</td><td>넉백·경직 강</td></tr>
+</tbody></table></div>
+<div class="strip"><img src="img/bari_strip.png" alt="바리 2D 스프라이트: 대기, 이동, 대시, 피격"></div>
+<p class="note">인게임 2D 스프라이트(대기·이동·대시·피격). 3타는 타마다 준비·타격·회수 3칸씩 9칸이 더 있다. 3타 한 세트 피해 44.</p>
+</div></section>
+<hr class="sep">
+
+<section class="band" id="gangnim"><div class="wrap">
+<h2>저승사자 강림 (Gangnim)</h2>
+<p class="sub">바리를 죽이러 온 적이 아니라, 산 자가 저승을 지날 자격을 시험하는 관문지기. 둘 다 넋을 인도하는 같은 업의 라이벌이라 쓰러뜨리면 "산 자의 길을 허락하마"라며 축복을 내립니다.</p>
+<div class="fig2">
+<figure class="pic" style="margin:0"><img src="img/gangnim.jpg" alt="저승사자 강림 컨셉 아트"><figcaption>넓은 흑립의 원형 실루엣과 사슬 낫 궤적이 위에서 볼 때 위험 범위를 그대로 보여 준다.</figcaption></figure>
+<div>
+<table class="kv"><tbody>
+<tr><td>설화 원전</td><td>이승과 저승을 잇는 영혼 인도자 강림도령</td></tr>
+<tr><td>게임 내 역할</td><td>1챕터 삼도천 관문 보스 → 저승사자(처형·영혼) 축복 신격 <span class="tag on">프로토타입</span></td></tr>
+<tr><td>체력</td><td>900 (환도 3타 약 20세트, 추정)</td></tr>
+<tr><td>이동·크기</td><td>3.4m/초, 반지름 0.8m, 키 2.4m</td></tr>
+<tr><td>특성</td><td>넉백 없음. 맞아도 경직되지 않고 패링 기절로만 끊긴다. 명부의 낫(처형)이 통하지 않는다</td></tr>
+<tr><td>보상</td><td>영혼의 이슬 15</td></tr>
+</tbody></table>
+<h3>패턴</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>패턴</th><th>페이즈</th><th>대응</th><th>수치</th></tr></thead><tbody>
+<tr><td><b>사슬 낫 투척</b><br><span style="color:var(--mute);font-size:14px">던졌다 회수, 기둥에 박히면 멈춤</span></td><td>1·2</td><td>회피 (패링 불가)</td><td>예고 0.7초, 11m, 피해 14, 박힘 0.8초</td></tr>
+<tr><td><b>먹물 연기 기습</b><br><span style="color:var(--mute);font-size:14px">사라졌다 바리 뒤에서 찌르기</span></td><td>1·2</td><td><b style="color:var(--jade)">패링 가능</b></td><td>사라짐 0.9초, 예고 0.45초, 피해 18</td></tr>
+<tr><td><b>처형 장판 연쇄</b><br><span style="color:var(--mute);font-size:14px">원형 장판 4개가 시간차 폭발</span></td><td>2</td><td>회피 (패링 불가)</td><td>반지름 1.6m, 첫 폭발 0.9초, 피해 16</td></tr>
+<tr><td><b>회전 베기 돌진</b><br><span style="color:var(--mute);font-size:14px">낫을 돌리며 직선 돌진</span></td><td>2</td><td>대시 무적으로 통과</td><td>예고 0.8초, 10m, 피해 15</td></tr>
+</tbody></table></div>
+<p class="note">체력 50% 이하에서 2페이즈: 1.6초 무적 연출, 천도할 수 있는 원혼 2마리 소환, 이후 템포 0.75배. 보스전은 대전 게임식 연출(대면 「對」, 합 콜, 격파 낙관 「決」)로 치른다.</p>
+</div>
+</div>
+<div class="strip"><img src="img/gangnim_strip.png" alt="강림 스프라이트: 대기, 이동, 공격, 피격"></div>
+</div></section>
+<hr class="sep">
+
+<section class="band" id="halmi"><div class="wrap">
+<h2>비리공덕 할미 (Birigongdeok Halmi)</h2>
+<p class="sub">버려진 바리를 거두어 키운 양어머니. 바리가 쓰러질 때마다 넋을 서천꽃밭으로 불러 다시 일으킵니다. 죽음을 "꽃밭으로 돌아와 다시 가는 길"로 바꾸는 로그라이트 부활 루프의 서사적 이유입니다.</p>
+<div class="fig2">
+<figure class="pic" style="margin:0"><img src="img/halmi.jpg" alt="비리공덕 할미 컨셉 아트"><figcaption>잿빛 한복, 서천꽃이 얽힌 지팡이, 청록 영혼 등불.</figcaption></figure>
+<div>
+<table class="kv"><tbody>
+<tr><td>설화 원전</td><td>바리를 거둔 양부모 비리공덕 할아비·할미 중 할미</td></tr>
+<tr><td>게임 내 역할</td><td>서천꽃밭 거점 멘토</td></tr>
+<tr><td>실루엣</td><td>서천꽃 지팡이, 은은한 등불 오라. 전투 화면과 대비되는 안전한 거점의 얼굴</td></tr>
+</tbody></table>
+<h3>기능</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>기능</th><th>내용</th><th>단계</th></tr></thead><tbody>
+<tr><td><b>결과 화면 한마디</b></td><td>쓰러진 뒤 초상화와 대사 한 줄 (판마다 3줄 중 하나, 임시 문구)</td><td><span class="tag on">구현됨</span></td></tr>
+<tr><td><b>영구 성장</b></td><td>영혼의 이슬로 체력·공격력·부활 횟수 등 영구 스탯 해금</td><td><span class="tag">2단계 이후</span></td></tr>
+<tr><td><b>서사 해금</b></td><td>판을 거듭할 때마다 바리의 출생, 오구대왕, 저승의 진실에 대한 짧은 대화</td><td><span class="tag">2단계 이후</span></td></tr>
+</tbody></table></div>
+<p class="note">"넘어진 자리에서 꽃이 핀단다. 서천꽃밭이 너를 기억하마." (결과 화면 대사 중 하나)</p>
+</div>
+</div>
+</div></section>
+<hr class="sep">
+
+<section class="band" id="mujangseung"><div class="wrap">
+<h2>무장승 (Mujangseung)</h2>
+<p class="sub">서천서역국 약수터의 거인 문지기. 바리에게 9년의 시련을 주고 약수를 내어 준 설화를 "시련 뒤의 보상", 곧 신기 강화로 옮깁니다. 말보다 망치질로 답하는 과묵한 조력자입니다.</p>
+<div class="fig2">
+<figure class="pic" style="margin:0"><img src="img/mujangseung.jpg" alt="무장승 컨셉 아트"><figcaption>바리와 대비되는 거대한 어깨, 영혼 대장간 망치, 빛나는 옥색 약수병.</figcaption></figure>
+<div>
+<table class="kv"><tbody>
+<tr><td>설화 원전</td><td>약수터를 지키는 무장승(동수자)</td></tr>
+<tr><td>게임 내 역할</td><td>서천꽃밭 거점 대장장이. 저승의 쇳물과 원혼으로 신기를 벼린다 <span class="tag">2단계 이후</span></td></tr>
+</tbody></table>
+<h3>기능 (미구현)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>기능</th><th>내용</th></tr></thead><tbody>
+<tr><td><b>신기 강화·해금</b></td><td>거점 모루에서 신기별 특수 각성. 예: 환도 패링 강화, 방울 음파 범위</td></tr>
+<tr><td><b>이벤트 방 지원</b></td><td>망치로 땅을 내려찍는 광역 기절, 또는 최대 체력을 올리는 "약수 한 모금"</td></tr>
+</tbody></table></div>
+<p class="note">기능의 단계 배치와 강화 수치는 거점이 생기는 단계에 범위와 함께 정한다.</p>
+</div>
+</div>
+</div></section>
+<hr class="sep">
+
+<section class="band" id="enemies"><div class="wrap">
+<h2>일반 적 · 1챕터 삼도천</h2>
+<p class="sub">등장 → 추적 → 예고 → 공격 → 회복의 상태 기계로 움직이고, 맞으면 경직, 패링당하면 기절합니다. 공격 전에는 붉은 위험 범위가 0.5초 먼저 뜹니다.</p>
+<div class="enemies">
+<article class="foe"><img src="img/dokkaebi_strip.png" alt="도깨비 스프라이트"><h3>도깨비</h3><span class="tag">돌진형</span><p style="margin-top:10px">거리를 재다가 15m/초로 7m를 들이받는다.</p><dl><dt>체력</dt><dd>45</dd><dt>이동</dt><dd>3.2m/초</dd><dt>피해</dt><dd>14</dd><dt>사거리·주기</dt><dd>6m · 2.2초</dd><dt>이슬</dt><dd>1</dd></dl></article>
+<article class="foe"><img src="img/jangseung_strip.png" alt="장승 스프라이트"><h3>장승</h3><span class="tag">원거리형</span><p style="margin-top:10px">7m 거리를 지키며 불덩이(9m/초)를 쏜다. 패링하면 되튕긴다. 잘 밀린다(넉백 1.3배).</p><dl><dt>체력</dt><dd>28</dd><dt>이동</dt><dd>3.5m/초</dd><dt>피해</dt><dd>10</dd><dt>사거리·주기</dt><dd>10m · 2.4초</dd><dt>이슬</dt><dd>1</dd></dl></article>
+<article class="foe"><img src="img/gatghost_strip.png" alt="갓 쓴 원혼 스프라이트"><h3>원혼</h3><span class="tag">장판형</span> <span class="tag on">천도 대상</span><p style="margin-top:10px">반지름 1.8m 장판을 깐다(예고 1.6배 길게). 체력 0이면 넋이 되어 4초 동안 처치·천도를 기다린다.</p><dl><dt>체력</dt><dd>38</dd><dt>이동</dt><dd>2.2m/초</dd><dt>피해</dt><dd>16</dd><dt>사거리·주기</dt><dd>8m · 3초</dd><dt>이슬</dt><dd>2 (넋 처치 +2)</dd></dl></article>
+</div>
+</div></section>
+<hr class="sep">
+
+<section class="band" id="future"><div class="wrap">
+<h2>앞으로 나올 인물</h2>
+<p class="sub">아직 그림이 없는 신격과 보스. 데모 전까지 상반신 초상화와 전용 색 VFX로 먼저 만듭니다.</p>
+<div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>인물</th><th>분류</th><th>컨셉</th><th>단계</th></tr></thead><tbody>
+<tr><td><b>해태</b></td><td>축복 신격 · 화염·방어</td><td>시비를 가리는 수호수. 불로 지키고 불로 갚는다</td><td>프로토타입(축복만)</td></tr>
+<tr><td><b>도깨비</b></td><td>축복 신격 · 치명타·도박</td><td>체력을 걸고 크게 치는 장난꾼</td><td>EA</td></tr>
+<tr><td><b>삼신할미</b></td><td>축복 신격 · 생명·부활</td><td>생명을 점지하는 신. 최대 체력, 부활, 회복</td><td>EA</td></tr>
+<tr><td><b>화덕 도깨비 대장</b></td><td>2챕터 보스</td><td>불타는 방망이와 엽전 폭탄, 씨름 돌진. 지면 울며 길을 비킨다</td><td>EA</td></tr>
+<tr><td><b>옥졸귀두 나찰장</b></td><td>3챕터 보스</td><td>쌍칼 패링 리듬. 쓰러지면 죄수의 넋으로 정화된다</td><td>1.0</td></tr>
+<tr><td><b>염라대왕</b></td><td>4챕터 최종 보스</td><td>생사부를 다루는 심판자. 바리의 이름을 지우고 생명수를 내린다</td><td>1.0</td></tr>
+<tr><td><b>오구대왕 원혼</b></td><td>진 최종보스</td><td>바리를 버린 병든 부왕. 저승의 광기에 잠식된 집념</td><td>1.0</td></tr>
+</tbody></table></div>
+</div></section>
+<hr class="sep">
+
+<section class="band" id="blessings"><div class="wrap">
+<h2>신격의 축복 · 프로토타입</h2>
+<p class="sub">아레나를 클리어할 때마다 아직 없는 축복 3개 중 하나를 고릅니다. 해태는 맞기·막기·피하기에 반응하는 쪽, 저승사자는 처치·처형·천도 쪽으로 갈립니다.</p>
+<div class="deities" id="deities"></div>
+</div></section>
+<hr class="sep">
+
+<section class="band" id="synergy"><div class="wrap">
+<h2>시너지 지도</h2>
+<p class="sub">따로 만든 시너지 규칙은 없지만, 지금 코드에서 서로 맞물리는 축복 조합입니다. 바리 쪽 피해(폭발·불길·반격·동료 넋불)는 모두 처형 판정을 거치고, 처치 반응 축복은 누가 처치했든 발동합니다. 조합을 누르면 지도에 표시됩니다.</p>
+<div class="syn" id="syn">
+<svg id="synsvg" aria-hidden="true"></svg>
+<div class="col hae" id="colH"><h3 style="color:var(--hae)">해태</h3></div>
+<div></div>
+<div class="col saja" id="colS"><h3 style="color:var(--saja)">저승사자</h3></div>
+</div>
+<div class="combos" id="combos"></div>
+<p class="note">코드 구조로 읽은 조합입니다. 실제 체감 세기는 자동 플레이(balance)와 지인 테스트로 확인합니다.</p>
+</div></section>
+<hr class="sep">
+
+<section class="band" id="neokgut"><div class="wrap">
+<h2>이중 시너지 제안: 넋굿 (미구현)</h2>
+<p class="sub">"두 신격 축복을 모으면 특별 카드가 나온다"는 방식은 《하데스》의 듀오 축복과 같아 보입니다. 그래서 이중 시너지를 천도한 넋이 두 신격의 힘을 섞어 쓰는 굿으로 묶습니다. 천도를 할수록 빌드가 깊어져, 이 게임만의 천도가 시너지의 중심이 됩니다.</p>
+<ol class="rules">
+<li>서로 다른 두 신격의 지정 축복을 하나씩 가지고 <b>천도한 동료가 1명 이상</b>이면 그 넋굿이 저절로 열린다. 카드로 고르지 않는다.</li>
+<li>효과는 바리가 아니라 <b>동료 넋이 낸다.</b> 처치만 하는 판에서는 열리지 않는다.</li>
+<li>넋굿이 열리면 동료 넋의 색이 두 신격 색으로 섞여 빌드가 화면에 보인다.</li>
+</ol>
+<h3>해태 × 저승사자 예시</h3>
+<div class="gut">
+<div><b>업화의 심판</b><em>불꽃 베기 + 명부의 낫</em>동료 넋불이 맞힌 자리에 불길(1.5초)을 남기고, 불길 위 적의 처형선이 15% → 25% (추정)</div>
+<div><b>해태의 수문장</b><em>해태의 비늘 + 인도자의 명</em>보호막이 생길 때 동료 넋이 바리 곁으로 모여 1초 동안 투사체를 막는다</div>
+<div><b>명부 소각</b><em>수호의 불 + 넋 터뜨리기</em>패링 폭발에 휘말린 적이 죽으면 동료 넋마다 작은 화염 영혼 폭발(피해 10, 추정)</div>
+</div>
+<h3>다른 신격 쌍 구상 (EA 이후)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>쌍</th><th>넋굿</th><th>방향</th></tr></thead><tbody>
+<tr><td>해태 × 도깨비</td><td><b>도깨비불 잔치</b></td><td>피격 반응 폭발에 치명타가 붙는다</td></tr>
+<tr><td>해태 × 삼신할미</td><td><b>꽃가마</b></td><td>보호막이 깨질 때 회복한다</td></tr>
+<tr><td>저승사자 × 도깨비</td><td><b>명부 노름</b></td><td>처형하면 동료가 체력을 걸고 강타한다</td></tr>
+<tr><td>저승사자 × 삼신할미</td><td><b>환생</b></td><td>쓰러진 동료 넋이 한 번 되살아난다</td></tr>
+<tr><td>도깨비 × 삼신할미</td><td><b>복주머니</b></td><td>체력을 소모한 만큼 회복 버프가 커진다</td></tr>
+</tbody></table></div>
+<p class="note">도입 여부와 시점은 미정입니다. 프로토타입 범위에는 시너지 규칙이 없어 넣으면 범위가 늘어납니다. 천도 재미 판정(7주 차) 뒤, 2단계에서 해태 × 저승사자 3종만 시험하는 안을 권합니다.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">서천: 영혼의 칼날 (Seocheon: Twilight Blade) · 인물 명세서 · 원본 문서 docs/gdd/07-characters.md · 2026-12-07</div></footer>
+
+<script>
+{
+const B=[
+{id:"h1",d:"h",n:"화염 반격",t:"피격되면 주변 3m에 화염 폭발 (피해 25)"},
+{id:"h2",d:"h",n:"해태의 비늘",t:"저스트 회피하면 3초 동안 피해 1회를 막는 보호막"},
+{id:"h3",d:"h",n:"불꽃 베기",t:"3타째 공격이 2.5초간 타는 불길 (0.5초마다 피해 6)"},
+{id:"h4",d:"h",n:"수호의 불",t:"패링에 성공하면 주변 3.5m 화염 폭발 (피해 35)"},
+{id:"h5",d:"h",n:"단단한 가죽",t:"받는 피해 20% 감소"},
+{id:"s1",d:"s",n:"명부의 낫",t:"체력 15% 이하가 된 적을 즉사 (보스 제외)"},
+{id:"s2",d:"s",n:"넋 터뜨리기",t:"적을 처치하면 2.5m 영혼 폭발 (피해 18), 연쇄 가능"},
+{id:"s3",d:"s",n:"저승 걸음",t:"대시로 통과한 적에게 피해 15"},
+{id:"s4",d:"s",n:"넋 거두기",t:"적을 처치하면 체력 3 회복"},
+{id:"s5",d:"s",n:"인도자의 명",t:"천도한 동료 공격력 +50%, 공격 간격 25% 단축"}];
+const C=[
+{a:"h4",b:"s1",k:"x",n:"패링 일격",t:"패링 한 번에 반격 30 + 폭발 35가 주변을 깎고, 15% 아래로 떨어진 적은 즉사"},
+{a:"h3",b:"s1",k:"x",n:"콤보 지속딜",t:"불길의 지속 피해가 처형선까지 깎아 준다"},
+{a:"h2",b:"s3",k:"x",n:"공격적 회피",t:"적을 뚫는 대시로 피해를 주고, 그 순간 공격을 흘리면 보호막"},
+{a:"s2",b:"s1",k:"s",n:"연쇄 처형",t:"폭발로 깎인 적이 즉사하고 또 폭발한다. 무리를 연쇄로 지운다"},
+{a:"s2",b:"s4",k:"s",n:"유지력",t:"연쇄 처치마다 체력 3씩 회복"},
+{a:"s5",b:"s2",k:"s",n:"동료 빌드",t:"강해진 동료 넋불의 처치에도 영혼 폭발이 터진다 (천도 필요)"},
+{a:"h1",b:"h5",k:"h",n:"맞받아치기",t:"맞아도 덜 아프고, 맞을 때마다 주변을 태운다"}];
+const name=id=>B.find(x=>x.id===id).n;
+const kindLabel={x:"해태 × 저승사자",h:"해태",s:"저승사자"};
+const item=b=>`<div class="bl" data-id="${b.id}">${b.n}<small>${b.t}</small></div>`;
+document.getElementById("colH").insertAdjacentHTML("beforeend",B.filter(b=>b.d==="h").map(item).join(""));
+document.getElementById("colS").insertAdjacentHTML("beforeend",B.filter(b=>b.d==="s").map(item).join(""));
+const deity=(d,label,theme)=>`<div class="deity"><h3><i style="background:var(--${d})"></i>${label}</h3><p style="color:var(--mute);margin:-4px 0 10px;font-size:15px">${theme}</p><div class="scroll"><table><tbody>${B.filter(b=>b.d===d[0]).map(b=>`<tr><td style="white-space:nowrap"><b>${b.n}</b></td><td>${b.t}</td></tr>`).join("")}</tbody></table></div></div>`;
+document.getElementById("deities").innerHTML=deity("hae","해태","화염·방어 · 피격·회피·패링에 반응")+deity("saja","저승사자","처형·영혼 · 처치·천도에 반응. 강림을 넘으면 내리는 신격");
+const list=document.getElementById("combos");
+list.innerHTML=C.map((c,i)=>`<button class="combo" type="button" data-i="${i}"><span><b style="color:var(--ink)">${name(c.a)} + ${name(c.b)}</b><br>${c.n}</span><span>${c.t}</span><em class="kind k-${c.k}" style="font-style:normal">${kindLabel[c.k]}</em></button>`).join("");
+const syn=document.getElementById("syn"),svg=document.getElementById("synsvg");
+let sel=-1;
+const col={x:"var(--red)",h:"var(--hae)",s:"var(--saja)"};
+const draw=()=>{
+const box=syn.getBoundingClientRect();
+const r=id=>{const e=syn.querySelector(`[data-id="${id}"]`).getBoundingClientRect();return{l:e.left-box.left,r:e.right-box.left,y:e.top-box.top+e.height/2}};
+const bend=Math.max(18,Math.min(60,box.width*0.05));
+svg.innerHTML=C.map((c,i)=>{
+const A=r(c.a),Z=r(c.b);let d;
+if(c.k==="x"){const L=c.a[0]==="h"?A:Z,R=c.a[0]==="h"?Z:A;const m=(L.r+R.l)/2;d=`M${L.r} ${L.y}C${m} ${L.y} ${m} ${R.y} ${R.l} ${R.y}`}
+else if(c.k==="h"){d=`M${A.r} ${A.y}C${A.r+bend} ${A.y} ${Z.r+bend} ${Z.y} ${Z.r} ${Z.y}`}
+else{d=`M${A.l} ${A.y}C${A.l-bend} ${A.y} ${Z.l-bend} ${Z.y} ${Z.l} ${Z.y}`}
+const on=sel===i,dim=sel>=0&&!on;
+return `<path d="${d}" fill="none" stroke="${col[c.k]}" stroke-width="${on?4:2}" stroke-linecap="round" opacity="${dim?0.18:on?1:0.75}"/>`}).join("");
+};
+const pick=i=>{sel=sel===i?-1:i;list.querySelectorAll(".combo").forEach((b,j)=>b.classList.toggle("on",j===sel));syn.querySelectorAll(".bl").forEach(e=>{const c=C[sel];e.classList.toggle("hot",!!c&&(e.dataset.id===c.a||e.dataset.id===c.b))});draw()};
+list.addEventListener("click",e=>{const b=e.target.closest(".combo");if(b)pick(+b.dataset.i)});
+const synObs=new ResizeObserver(draw);synObs.observe(syn);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
