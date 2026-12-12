@@ -378,6 +378,7 @@ const G=[
 ["ChargeDash","도깨비: 돌진을 시작할 때"],["FireShoot","장승: 불덩이를 쏠 때"],["FireBurst","장승: 불덩이가 터질 때 (패링으로 되튕긴 것 포함)"],["ZoneBurst","원혼: 장판이 터질 때"]]},
 {id:"journey",t:"여정 · 공통",d:"인물에 매이지 않은 소리. 비리공덕 할미·무장승은 아직 소리가 없다.",r:[
 ["ExitAscend","구역 출구 발판 가운데를 밟아 광주가 솟을 때"],["Bgm_Battle","출정부터 전투·축복 고르기 동안 흐르는 한 곡"]]}];
+const file=f=>f.startsWith("Stage")?f:"Sfx_"+f;
 const KEY="seocheon-soundcheck";
 let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -385,7 +386,7 @@ const use={};G.forEach(g=>g.r.forEach(([f])=>{(use[f]=use[f]||new Set).add(g.id)
 const root=document.getElementById("sgroups");
 root.innerHTML=G.map(g=>`<div class="sgroup"><h3>${g.t}${document.getElementById(g.id)?` <a href="#${g.id}">명세 보기</a>`:""}</h3><p>${g.d}</p>${g.r.map(([f,w])=>{const x=S[f];const shared=use[f].size>1;
 return x.miss?`<div class="snd miss"><button class="play" type="button" disabled aria-label="${x.n} 소리 없음">–</button><div><b>${x.n}</b> <span class="tag">소리 파일 없음</span><span class="w">${w}</span></div></div>`
-:`<div class="snd" data-f="${f}"><button class="play" type="button" data-f="${f}" aria-label="${x.n} 듣기">▶</button><div><b>${x.n}</b>${shared?` <span class="tag share">공용</span>`:""}<span class="w">${w}</span><span class="f">${f}${f.startsWith("Stage")?".mp4":".wav"} · ${x.s}초 · 볼륨 ${x.v}${x.j?` · 흔들림 ±${x.j}`:""}</span></div><select data-f="${f}" aria-label="${x.n} 판정"><option value="">미확인</option><option value="ok">좋음</option><option value="redo">다시 만들기</option></select></div>`}).join("")}</div>`).join("");
+:`<div class="snd" data-f="${f}"><button class="play" type="button" data-f="${f}" aria-label="${x.n} 듣기">▶</button><div><b>${x.n}</b>${shared?` <span class="tag share">공용</span>`:""}<span class="w">${w}</span><span class="f">${file(f)}${f.startsWith("Stage")?".mp4":".wav"} · ${x.s}초 · 볼륨 ${x.v}${x.j?` · 흔들림 ±${x.j}`:""}</span></div><select data-f="${f}" aria-label="${x.n} 판정"><option value="">미확인</option><option value="ok">좋음</option><option value="redo">다시 만들기</option></select></div>`}).join("")}</div>`).join("");
 const files=Object.keys(S).filter(f=>!S[f].miss);
 const prog=document.getElementById("sprog");
 const paint=()=>{root.querySelectorAll(".snd[data-f]").forEach(e=>{const v=st[e.dataset.f]||"";e.dataset.st=v;e.querySelector("select").value=v});
@@ -398,12 +399,12 @@ const stopUi=()=>root.querySelectorAll(".play.on").forEach(b=>{b.classList.remov
 audio.addEventListener("ended",()=>{stopUi();cur=null});
 root.addEventListener("click",e=>{const b=e.target.closest(".play[data-f]");if(!b)return;const f=b.dataset.f,x=S[f];
 if(cur===f&&!audio.paused){audio.pause();stopUi();cur=null;return}
-stopUi();audio.src=`audio/${f}.mp3`;
+stopUi();audio.src=`audio/${file(f)}.mp3`;
 audio.volume=document.getElementById("sgame").checked?Math.min(1,x.v*0.8):1;
 const j=document.getElementById("sjit").checked?x.j:0;audio.preservesPitch=false;audio.playbackRate=1+(Math.random()*2-1)*j;
 audio.currentTime=0;audio.play().catch(()=>{});cur=f;root.querySelectorAll(`.play[data-f="${f}"]`).forEach(p=>{p.classList.add("on");p.textContent="■"})});
-document.getElementById("scopy").addEventListener("click",ev=>{const line=v=>files.filter(f=>st[f]===v).map(f=>`- ${S[f].n} (${f})`).join("\n")||"- 없음";
-const txt=`사운드 체크 결과\n\n다시 만들기\n${line("redo")}\n\n좋음\n${line("ok")}\n\n미확인\n${files.filter(f=>!st[f]).map(f=>`- ${S[f].n} (${f})`).join("\n")||"- 없음"}`;
+document.getElementById("scopy").addEventListener("click",ev=>{const line=v=>files.filter(f=>st[f]===v).map(f=>`- ${S[f].n} (${file(f)})`).join("\n")||"- 없음";
+const txt=`사운드 체크 결과\n\n다시 만들기\n${line("redo")}\n\n좋음\n${line("ok")}\n\n미확인\n${files.filter(f=>!st[f]).map(f=>`- ${S[f].n} (${file(f)})`).join("\n")||"- 없음"}`;
 const b=ev.currentTarget;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent="복사함";setTimeout(()=>b.textContent="결과 복사",1500)}).catch(()=>{b.textContent="복사 실패"})});
 document.getElementById("sreset").addEventListener("click",()=>{st={};save();paint()});
 }
