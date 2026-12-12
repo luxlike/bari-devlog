@@ -99,6 +99,30 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:0}
 .rules li{padding-left:36px;position:relative}
 .rules li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--jade);color:var(--bg);font-size:13px;display:grid;place-items:center;font-weight:700}
 footer{font-size:14px;color:var(--mute)}
+.sbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:14px}
+.sbar label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.sbar .prog{font-variant-numeric:tabular-nums;color:var(--mute)}
+.sbar .prog b{color:var(--ink)}
+.sbar button{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer;min-height:36px}
+.sbar button:hover,.sbar button:focus-visible{border-color:var(--jade);outline:none}
+.sgroup{margin-top:30px}
+.sgroup h3{margin:0 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sgroup h3 a{font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--mute)}
+.sgroup>p{color:var(--mute);font-size:14px;margin:0 0 10px}
+.snd{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-top:6px}
+.snd.miss{background:transparent;border-style:dashed}
+.snd .play{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:14px;padding:0}
+.snd .play:hover,.snd .play:focus-visible{border-color:var(--red);color:var(--red);outline:none}
+.snd .play.on{background:var(--red);border-color:var(--red);color:#fff}
+.snd .play:disabled{opacity:.35;cursor:default}
+.snd b{font-weight:700}
+.snd .w{color:var(--mute);font-size:14px;display:block;line-height:1.45}
+.snd .f{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.snd select{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-height:36px}
+.snd[data-st=ok]{border-left:4px solid var(--jade)}
+.snd[data-st=redo]{border-left:4px solid var(--red)}
+.tag.share{border-color:var(--saja);color:var(--saja)}
+@media(max-width:600px){.snd{grid-template-columns:44px minmax(0,1fr)}.snd select{grid-column:2}}
 @media(max-width:900px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}.gut{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.fig2{grid-template-columns:minmax(0,1fr)}.fig2>.pic{max-width:300px}.enemies{grid-template-columns:minmax(0,1fr)}.deities{grid-template-columns:minmax(0,1fr)}.combo{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.syn{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)}.bl{font-size:13px;padding:8px}.bl small{display:none}}
@@ -122,7 +146,7 @@ footer{font-size:14px;color:var(--mute)}
 </header>
 
 <nav class="scroll" aria-label="섹션">
-<a href="#bari">바리</a><a href="#gangnim">강림</a><a href="#halmi">할미</a><a href="#mujangseung">무장승</a><a href="#enemies">일반 적</a><a href="#future">앞으로 나올 인물</a><a href="#blessings">축복</a><a href="#synergy">시너지 지도</a><a href="#neokgut">넋굿 제안</a>
+<a href="#bari">바리</a><a href="#gangnim">강림</a><a href="#halmi">할미</a><a href="#mujangseung">무장승</a><a href="#enemies">일반 적</a><a href="#future">앞으로 나올 인물</a><a href="#sound">사운드 체크</a><a href="#blessings">축복</a><a href="#synergy">시너지 지도</a><a href="#neokgut">넋굿 제안</a>
 </nav>
 
 <main>
@@ -260,6 +284,21 @@ footer{font-size:14px;color:var(--mute)}
 </div></section>
 <hr class="sep">
 
+<section class="band" id="sound"><div class="wrap">
+<h2>사운드 체크</h2>
+<p class="sub">지금 게임에 들어 있는 소리를 인물별로 모았습니다. 효과음은 모두 ElevenLabs로 만든 임시 소리이고, 최종 사운드(아기자기한 국악 방향)로 바꾸기 전까지 씁니다. 들어 보고 "좋음"이나 "다시 만들기"를 고르면 이 브라우저에 저장되고, "결과 복사"로 목록을 옮길 수 있습니다. 2026-12-12 게임 에셋 기준.</p>
+<div class="sbar">
+<span class="prog" id="sprog"></span>
+<label><input type="checkbox" id="sgame" checked> 게임 볼륨으로 듣기</label>
+<label><input type="checkbox" id="sjit" checked> 음높이 흔들림</label>
+<button type="button" id="scopy">결과 복사</button>
+<button type="button" id="sreset">표시 지우기</button>
+</div>
+<div id="sgroups"></div>
+<p class="note">게임 볼륨은 효과음별 볼륨 × 전체 0.8입니다. 음높이 흔들림을 켜면 게임처럼 들을 때마다 음높이가 조금씩 달라집니다. 점선 칸은 게임에 자리만 있고 아직 소리 파일이 없어, 그 순간에는 소리가 나지 않습니다.</p>
+</div></section>
+<hr class="sep">
+
 <section class="band" id="blessings"><div class="wrap">
 <h2>신격의 축복 · 프로토타입</h2>
 <p class="sub">아레나를 클리어할 때마다 아직 없는 축복 3개 중 하나를 고릅니다. 해태는 맞기·막기·피하기에 반응하는 쪽, 저승사자는 처치·처형·천도 쪽으로 갈립니다.</p>
@@ -310,6 +349,64 @@ footer{font-size:14px;color:var(--mute)}
 <footer class="band"><div class="wrap">서천: 영혼의 칼날 (Seocheon: Twilight Blade) · 인물 명세서 · 원본 문서 docs/gdd/07-characters.md · 2026-12-07</div></footer>
 
 <script>
+{
+// 사운드 체크: f = audio/ 파일 (없으면 미생성), v = 효과음 볼륨, j = 음높이 흔들림, s = 길이(초)
+const S={
+Slash1:{n:"베기 1",v:.7,j:.06,s:.5},Slash2:{n:"베기 2",v:.7,j:.06,s:.5},Slash3:{n:"내려베기",v:.85,j:.04,s:.9},
+Hit:{n:"적중",v:.8,j:.08,s:.45},Dash:{n:"대시",v:.55,j:.08,s:.5},Parry:{n:"패링",v:1,j:.04,s:.8},Hurt:{n:"피격",v:.9,j:.05,s:.5},
+Release:{n:"천도",v:.9,j:0,s:2.3},Blessing:{n:"축복 선택",v:.8,j:0,s:1.8},
+EnemyWarn:{n:"위험 예고",v:.45,j:.06,s:.5},Kill:{n:"처치",v:.6,j:.1,s:2},ChargeDash:{n:"돌진",v:.6,j:.08,s:.6},
+FireShoot:{n:"불덩이 발사",v:.55,j:.08,s:.6},FireBurst:{n:"불덩이 터짐",v:.5,j:.1,s:.5},ZoneBurst:{n:"장판 폭발",v:.65,j:.06,s:.9},
+BossClash:{n:"대면 북 「對」",v:1,j:0,s:1.4},BossCall:{n:"합 콜 추임새 「合」",v:.9,j:0,s:1.4},BossKo:{n:"격파 북 「決」",v:1,j:0,s:2.4},
+Stage01_BossIntro_1:{n:"보스전 앞 컷신 1 (영상 소리)",v:1,j:0,s:10},Stage01_BossIntro_2:{n:"보스전 앞 컷신 2 (영상 소리)",v:1,j:0,s:10},
+SoulRespond:{n:"넋 호응 방울",miss:1},MarkBreak:{n:"넋 표식 터짐",miss:1},BladeCut:{n:"칼의 길",miss:1},ExitAscend:{n:"출구 승천",miss:1},Bgm_Battle:{n:"전투 BGM",miss:1}};
+const G=[
+{id:"bari",t:"바리",d:"플레이어의 손에서 나는 소리. 톤 방향은 높고 밝게.",r:[
+["Slash1","3타 콤보 첫 타를 휘두를 때"],["Slash2","3타 콤보 둘째 타를 휘두를 때"],["Slash3","내려베기를 휘두를 때, 패링 뒤 자동 반격 베기가 맞았을 때"],
+["Hit","바리의 베기가 적에게 닿을 때 (히트스톱과 함께)"],["Dash","대시할 때"],["Parry","패링에 성공할 때"],["Hurt","바리가 맞을 때"],
+["Release","넋을 천도해 동료로 삼을 때"],["Blessing","구역을 끝내고 축복을 고를 때"],
+["SoulRespond","3타·패링에 동료 넋이 응할 때. 넋 단계가 높을수록 음을 0.12씩 올린다"],["MarkBreak","넋 표식이 붙은 적을 베어 표식을 터뜨릴 때"],["BladeCut","넋을 천도하지 않고 처치할 때 (칼의 길)"]]},
+{id:"gangnim",t:"저승사자 강림",d:"1챕터 보스. 전용 소리(낫 던지기·박힘, 먹물 기습, 칼바람, 페이즈 전환)는 아직 없고 공용 소리를 쓴다.",r:[
+["Stage01_BossIntro_1","보스방에 들어가기 전 컷신 영상"],["Stage01_BossIntro_2","컷신 둘째 영상 (이어 재생)"],
+["BossClash","대면 초상화가 「對」에서 부딪힐 때 (모든 보스)"],["BossCall","합 콜 「一合」·「二合」 (모든 보스)"],["BossKo","격파 낙관 「決」이 찍힐 때 (모든 보스)"],
+["EnemyWarn","사슬 낫·먹물 기습·처형 장판·회전 돌진 예고가 뜰 때"],["ZoneBurst","처형 장판 연쇄가 터질 때"],["Kill","2페이즈에 불러낸 원혼을 처치할 때"]]},
+{id:"dokking",t:"화덕 도깨비 대장",d:"2챕터 보스. 전용 소리 없이 공용 소리만 쓴다.",r:[
+["BossClash","대면 「對」"],["BossCall","합 콜"],["BossKo","격파 「決」"],
+["EnemyWarn","방망이 내려찍기·엽전 폭탄·씨름 돌진 예고"],["ZoneBurst","방망이 내려찍기, 엽전 폭탄이 터질 때"],["ChargeDash","씨름 돌진을 시작할 때"]]},
+{id:"enemies",t:"일반 적",d:"톤 방향은 무겁지 않게. 처치·예고는 모든 적이 함께 쓴다.",r:[
+["EnemyWarn","모든 적: 붉은 위험 범위가 뜰 때"],["Kill","모든 적: 쓰러질 때"],
+["ChargeDash","도깨비: 돌진을 시작할 때"],["FireShoot","장승: 불덩이를 쏠 때"],["FireBurst","장승: 불덩이가 터질 때 (패링으로 되튕긴 것 포함)"],["ZoneBurst","원혼: 장판이 터질 때"]]},
+{id:"journey",t:"여정 · 공통",d:"인물에 매이지 않은 소리. 비리공덕 할미·무장승은 아직 소리가 없다.",r:[
+["ExitAscend","구역 출구 발판 가운데를 밟아 광주가 솟을 때"],["Bgm_Battle","출정부터 전투·축복 고르기 동안 흐르는 한 곡"]]}];
+const KEY="seocheon-soundcheck";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const use={};G.forEach(g=>g.r.forEach(([f])=>{(use[f]=use[f]||new Set).add(g.id)}));
+const root=document.getElementById("sgroups");
+root.innerHTML=G.map(g=>`<div class="sgroup"><h3>${g.t}${document.getElementById(g.id)?` <a href="#${g.id}">명세 보기</a>`:""}</h3><p>${g.d}</p>${g.r.map(([f,w])=>{const x=S[f];const shared=use[f].size>1;
+return x.miss?`<div class="snd miss"><button class="play" type="button" disabled aria-label="${x.n} 소리 없음">–</button><div><b>${x.n}</b> <span class="tag">소리 파일 없음</span><span class="w">${w}</span></div></div>`
+:`<div class="snd" data-f="${f}"><button class="play" type="button" data-f="${f}" aria-label="${x.n} 듣기">▶</button><div><b>${x.n}</b>${shared?` <span class="tag share">공용</span>`:""}<span class="w">${w}</span><span class="f">${f}${f.startsWith("Stage")?".mp4":".wav"} · ${x.s}초 · 볼륨 ${x.v}${x.j?` · 흔들림 ±${x.j}`:""}</span></div><select data-f="${f}" aria-label="${x.n} 판정"><option value="">미확인</option><option value="ok">좋음</option><option value="redo">다시 만들기</option></select></div>`}).join("")}</div>`).join("");
+const files=Object.keys(S).filter(f=>!S[f].miss);
+const prog=document.getElementById("sprog");
+const paint=()=>{root.querySelectorAll(".snd[data-f]").forEach(e=>{const v=st[e.dataset.f]||"";e.dataset.st=v;e.querySelector("select").value=v});
+const ok=files.filter(f=>st[f]==="ok").length,redo=files.filter(f=>st[f]==="redo").length;
+prog.innerHTML=`소리 파일 <b>${files.length}</b>개 중 좋음 <b>${ok}</b> · 다시 <b>${redo}</b> · 미확인 <b>${files.length-ok-redo}</b>`};
+paint();
+root.addEventListener("change",e=>{const s=e.target.closest("select");if(!s)return;if(s.value)st[s.dataset.f]=s.value;else delete st[s.dataset.f];save();paint()});
+const audio=new Audio();audio.preload="none";let cur=null;
+const stopUi=()=>root.querySelectorAll(".play.on").forEach(b=>{b.classList.remove("on");b.textContent="▶"});
+audio.addEventListener("ended",()=>{stopUi();cur=null});
+root.addEventListener("click",e=>{const b=e.target.closest(".play[data-f]");if(!b)return;const f=b.dataset.f,x=S[f];
+if(cur===f&&!audio.paused){audio.pause();stopUi();cur=null;return}
+stopUi();audio.src=`audio/${f}.mp3`;
+audio.volume=document.getElementById("sgame").checked?Math.min(1,x.v*0.8):1;
+const j=document.getElementById("sjit").checked?x.j:0;audio.preservesPitch=false;audio.playbackRate=1+(Math.random()*2-1)*j;
+audio.currentTime=0;audio.play().catch(()=>{});cur=f;root.querySelectorAll(`.play[data-f="${f}"]`).forEach(p=>{p.classList.add("on");p.textContent="■"})});
+document.getElementById("scopy").addEventListener("click",ev=>{const line=v=>files.filter(f=>st[f]===v).map(f=>`- ${S[f].n} (${f})`).join("\n")||"- 없음";
+const txt=`사운드 체크 결과\n\n다시 만들기\n${line("redo")}\n\n좋음\n${line("ok")}\n\n미확인\n${files.filter(f=>!st[f]).map(f=>`- ${S[f].n} (${f})`).join("\n")||"- 없음"}`;
+const b=ev.currentTarget;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent="복사함";setTimeout(()=>b.textContent="결과 복사",1500)}).catch(()=>{b.textContent="복사 실패"})});
+document.getElementById("sreset").addEventListener("click",()=>{st={};save();paint()});
+}
 {
 const B=[
 {id:"h1",d:"h",n:"화염 반격",t:"피격되면 주변 3m에 화염 폭발 (피해 25)"},
