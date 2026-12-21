@@ -1,8 +1,14 @@
 main:
   - title: "개발일지"
     url: /
+  - title: "보관함"
+    url: /archive/
   - title: "인물 명세서"
     url: /characters/
+  - title: "BGM 듣기"
+    url: /bgm/
+  - title: "플레이"
+    url: https://kichy2k.itch.io/seocheon-twilight-blade
   - title: "태그"
     url: /tags/
   - title: "소개"

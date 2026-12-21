@@ -1,13 +1,13 @@
-# 바리: 서천의 칼날 개발일지 — GitHub Pages (luxlike/bari-devlog, main 브랜치)
+# 서천: 영혼의 칼날 개발일지 — GitHub Pages (luxlike/bari-devlog, main 브랜치)
 remote_theme: "mmistakes/minimal-mistakes@4.26.2"
 minimal_mistakes_skin: "default"
 
 locale: "ko-KR"
-title: "바리: 서천의 칼날 개발일지"
+title: "서천: 영혼의 칼날 개발일지"
 title_separator: "·"
 subtitle: "한국 저승 신화 액션 로그라이트 제작기"
 name: "luxlike"
-description: "한국 무속·저승 신화를 바탕으로 한 쿼터뷰 액션 로그라이트 「바리: 서천의 칼날」을 혼자, AI와 함께 만드는 기록."
+description: "한국 무속·저승 신화를 바탕으로 한 쿼터뷰 액션 로그라이트 「서천: 영혼의 칼날」을 혼자, AI와 함께 만드는 기록."
 url: "https://luxlike.github.io"
 baseurl: "/bari-devlog"
 repository: "luxlike/bari-devlog"
@@ -15,7 +15,7 @@ timezone: "Asia/Seoul"
 
 author:
   name: "luxlike"
-  bio: "1인 개발 · Unity 6 · AI 협업으로 「바리: 서천의 칼날」을 만들고 있습니다."
+  bio: "1인 개발 · Unity 6 · AI 협업으로 「서천: 영혼의 칼날」을 만들고 있습니다."
   links:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
